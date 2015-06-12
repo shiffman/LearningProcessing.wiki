@@ -4,13 +4,13 @@
 
 <p>Examining <a href="#interactive_zoog" data-type="xref">#interactive_zoog</a> more closely, you might notice that all shapes are drawn relative to the point (zoogX,zoogX).  Zoog's body is drawn directly at (zoogX,zoogY), Zoog's head is draw a bit higher up at (zoogX,zoogY-30), and the eyes a little bit to the right and left of Zoog's center.  If zoogX and zoogY were equal to zero, where would Zoog appear?  The top left of the window! You can see an example of this by removing <code>zoogX</code> and <code>zoogY</code> from the sketch and draw Zoog relative to (0,0). (Color functions like <code>stroke()</code> and <code>fill()</code> have been removed for simplicity.)</p>
 
-<figure class="float-right" id="fig_04_10_zoog_zero_zero"><img alt="Image" src="images/fig_03_10_zoog_zero_zero.png"/>
+<figure class="float-right" id="fig_04_10_zoog_zero_zero"><img alt="Image" src="images/fig_04_10_zoog_zero_zero.png"/>
 <figcaption>Zoog's center is at (0,0).</figcaption>
 </figure>
 
 <pre data-type="programlisting">
 // Draw Zoog's body
-rect(0, 0, 20, 100);<span class="callout-bubble width-6">Each line of code sets coordinates relative to 0,0 and no longer includes <code>zoogX</code> and <code>zoogY</code>.</span>
+rect(0, 0, 20, 100);<span class="callout-bubble width-5">Each line of code sets coordinates relative to 0,0 and no longer includes <code>zoogX</code> and <code>zoogY</code>.</span>
 
 // Draw Zoog's head
 ellipse(0, -30, 60, 60);
@@ -25,12 +25,12 @@ line(-10, 50, -20, 60);
 line( 10, 50,  20, 60);
 </pre>
 
-<p>If you run the above code you'd see a partial Zoog in the top left as depicted in <a href="#fig_03_10_zoog_zero_zero" data-type="xref">#fig_03_10_zoog_zero_zero</a>. Another technique for moving Zoog (instead of adding <code>zoogX</code> and <code>zoogY</code> to each drawing function) is to use the Processing function <code>translate()</code>.  <code>translate()</code> specifies a horizontal and vertical offset for shapes in the display window.  In cases such as this, it can be more convenient to set an offset via <code>translate()</code> rather implement the math in each subsequent line of code. Here is an example implementation that moves Zoog relative to <code>mouseX</code> and <code>mouseY</code>.</p>
+<p>If you run the above code you'd see a partial Zoog in the top left as depicted in <a href="#fig_04_10_zoog_zero_zero" data-type="xref">#fig_03_10_zoog_zero_zero</a>. Another technique for moving Zoog (instead of adding <code>zoogX</code> and <code>zoogY</code> to each drawing function) is to use the Processing function <code>translate()</code>.  <code>translate()</code> specifies a horizontal and vertical offset for shapes in the display window.  In cases such as this, it can be more convenient to set an offset via <code>translate()</code> rather implement the math in each subsequent line of code. Here is an example implementation that moves Zoog relative to <code>mouseX</code> and <code>mouseY</code>.</p>
 
 <div data-type="example" id="translated_zoog">
 <h5>Translated Zoog</h5>
 
-<figure class="float-right" id="fig_04_11_zoog_translated"><img alt="Image" src="images/fig_03_11_zoog_translated.png"/>
+<figure class="float-right" id="fig_04_11_zoog_translated"><img alt="Image" src="images/fig_04_11_zoog_translated.png"/>
 <figcaption> </figcaption>
 </figure>
 
@@ -44,7 +44,7 @@ void draw() {
   rectMode(CENTER);
   ellipseMode(CENTER);
   
-  translate(mouseX, mouseY);<span class="callout-bubble width-6">All shapes drawn after <code>translate()</code> will be set relative to <code>mouseX</code> and <code>mouseY</code>.</span>
+  translate(mouseX, mouseY);<span class="callout-bubble width-5">All shapes drawn after <code>translate()</code> will be set relative to <code>mouseX</code> and <code>mouseY</code>.</span>
   
   // Draw Zoog's body
   stroke(0);
